@@ -1,0 +1,33 @@
+{
+  "sequence_length": 7,
+  "forecast_horizons": [
+    1,
+    3,
+    7
+  ],
+  "feature_columns": [
+    "PM2.5",
+    "PM10",
+    "NO",
+    "NO2",
+    "NOx",
+    "NH3",
+    "CO",
+    "SO2",
+    "O3",
+    "Benzene",
+    "Toluene",
+    "Xylene",
+    "month_sin",
+    "month_cos"
+  ],
+  "train_sequences": 30730,
+  "test_sequences": 7668,
+  "fit_sequences": 27533,
+  "validation_sequences": 3089,
+  "city_count": 18,
+  "target_policy": "Existing AQI labels are retained. Missing AQI labels are calculated from raw CPCB pollutant concentrations when the minimum data rule is met. Sequences with any missing forecast target are excluded; target labels are not imputed.",
+  "split_policy": "Each city is split chronologically 80/20. The feature imputer and scaler are fit only on the training portion. The latest 10% of each city's training sequences is reserved for CNN-LSTM validation.",
+  "persistence_policy": "Use AQI(t) unchanged as the prediction for t+1, t+3 and t+7.",
+  "neural_model_trained": true
+}
